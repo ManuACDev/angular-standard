@@ -20,6 +20,13 @@ Copiar de [templates](../templates) y adaptar:
 
 Desde entonces solo despliega la CI.
 
+#### Primera fase: solo build
+
+Si el repositorio aún no tiene lint ni tests, usar la misma [ci.yml](../templates/.github/workflows/ci.yml) con estos cambios (ejemplo: portafolio-angular):
+
+- Quitar `npm run lint` y `npm run test:ci`.
+- Sin `deploy.yml` todavía, cambiar sus disparadores por `pull_request` y `push` a `main`, y añadir `concurrency`. Al añadir `deploy.yml`, volver a los de la plantilla para no ejecutarla dos veces.
+
 ### 2. Angular 21
 
 - Las versiones del [README](../README.md), sin `overrides`.
