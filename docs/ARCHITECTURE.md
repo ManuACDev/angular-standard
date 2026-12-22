@@ -7,7 +7,7 @@ Estructura estándar para los proyectos Angular. drreal-estate es el ejemplo.
 ```text
 src/app/
   core/       lógica única de la aplicación, sin interfaz
-    guards/  models/  services/
+    guards/  models/  services/  utils/
   layout/     marco de la aplicación (header, footer, sidebar...)
   shared/     lo que usan varias áreas
     components/
@@ -57,3 +57,13 @@ Renombrar cualquiera de ellos rompe datos o enlaces sin que el compilador avise.
 - SCSS.
 - El aspecto de los componentes de nex-ui se cambia con variables `--nex-*` en el tema del proyecto (`src/styles/_<proyecto>-theme.scss`), nunca con `::ng-deep`.
 - Los iconos salen de `nex-icon`; un componente propio solo para los que no tenga.
+- Los botones se distinguen por jerarquía (`typeButton`: primary, secondary, tertiary), no por color. El color de cada tipo sale del tema.
+- Un componente propio no lleva colores sueltos: si hace falta uno, se define como variable `--nex-*` en el tema. Excepción aceptada: colores de marca (LinkedIn, GitHub) como variable local.
+- Con un header fijo, las secciones con ancla llevan `scroll-margin-top` para que el título no quede tapado.
+- Los avisos (`nex-toast`) se colocan en el tema (`--nex-toast-offset`) y no tapan el header fijo.
+
+## Datos asíncronos
+
+- Cada lectura se convierte en señales con `loadResource` (`core/utils`): datos, `loading` y `failed`.
+- Mientras carga se muestra `nex-skeleton` y, si falla, `nex-banner` con el mensaje de error. No se dejan secciones vacías.
+- Si la página usa anclas (`/#seccion`), `keepAnchorInView` (`core/utils`) mantiene la sección a la vista mientras los datos cambian la altura de la página; se detiene al primer gesto del usuario.
