@@ -35,7 +35,9 @@ Si el repositorio aún no tiene lint ni tests, usar la misma [ci.yml](../templat
 ### 3. nex-ui
 
 - Instalar `@manuacdev/nex-ui` y crear el tema (ejemplo: `src/styles/_drreal-theme.scss` de drreal-estate).
-- El aspecto se cambia con variables `--nex-*`. Si falta algo, se añade en nex-ui, se publica por tag y se instala.
+- Sustituir los elementos nativos (botones, campos, iconos, formularios, modales) por los componentes de nex-ui. No hace falta que el diseño quede igual: se aprovecha para mejorarlo con lo que ya hay, y se propone antes de aplicarlo.
+- El aspecto se cambia con variables `--nex-*` en el tema del proyecto, nunca con `::ng-deep`.
+- Si una pantalla necesita algo que la librería no ofrece, primero se adapta el diseño. Solo si hace falta, se añade a nex-ui como opción que no cambie lo existente, se publica por tag y se instala.
 
 ### 4. Estructura y código
 

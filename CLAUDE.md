@@ -12,4 +12,4 @@ El estándar está en `angular-standard` (`docs/MIGRATION.md`, `docs/ARCHITECTUR
 - El lock se genera con npm 10, el de la CI.
 - No renombrar campos ni colecciones de Firestore, rutas ni parámetros de la URL.
 - No crear `firestore.rules` o `storage.rules` sin copiar antes las de la consola.
-- Avisar de los cambios visuales.
+- Al migrar a nex-ui el diseño puede cambiar si mejora: usar los componentes tal como son y ajustar con variables `--nex-*`, sin `::ng-deep`. Proponer el rediseño antes de aplicarlo y avisar de los cambios visuales.
