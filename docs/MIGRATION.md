@@ -61,6 +61,13 @@ Si el repositorio aún no tiene lint ni tests, usar la misma [ci.yml](../templat
 | `fakeAsync` necesita zone.js | `vi.useFakeTimers()` y `vi.advanceTimersByTimeAsync()` |
 | `firebase-admin` 14 elimina `admin.auth()` y `admin.firestore()` | Importar de `firebase-admin/auth` y `firebase-admin/firestore` |
 | ESLint 9 no tiene `require-jsdoc` ni `valid-jsdoc` | Quitarlas de la configuración de Google |
+| `firebase init hosting:github` sobrescribe `firebase.json` con la copia que leyó al empezar y crea workflows con acciones sin fijar | Ejecutarlo antes de editar `firebase.json` o restaurarlo con `git checkout`, y borrar los workflows que genera |
+| El despliegue de reglas falla por permisos | La cuenta que crea `init hosting:github` solo lleva Hosting: añadirle `roles/firebaserules.admin` en IAM |
+| El despliegue de Storage consulta el bucket por defecto y falla con la cuenta de servicio | Declarar Storage en `firebase.json` con un `target` y asignarlo al bucket en `.firebaserc` |
+| Una PR de una herramienta externa cambia `package.json` sin el lock y `npm ci` falla | `npm install --package-lock-only` con npm 10 y subirlo a la rama |
+| `npm install --package-lock-only` da ERESOLVE al subir Angular | Quitar del lock las entradas de `@angular/*` que se suben y volver a resolver |
+| La app solo lee Firestore y la carga inicial es grande | Importar de `@angular/fire/firestore/lite`, también en los specs: de 800 a 436 kB |
+| Lighthouse da poco SEO en la preview | Las previews de Firebase llevan `X-Robots-Tag: noindex`; medir en producción |
 | Tras actualizar nex-ui se ve la versión anterior | Parar el servidor, borrar `.angular/cache` y Ctrl+F5 |
 
 No se renombran los campos y colecciones de Firestore, los valores guardados, las rutas ni los parámetros de la URL.
@@ -72,3 +79,5 @@ Al probar funciones, no disparar avisos que lleguen a usuarios reales.
 - Crear el secreto de despliegue (`firebase init hosting:github`) antes de abrir la primera PR. El comando muestra el nombre del secreto: ponerlo en `deploy.yml` y borrar los workflows que genera.
 - Dar acceso al paquete nex-ui a cada repositorio (ajustes del paquete, *Manage Actions access*).
 - Crear los tags que publican nex-ui.
+- Restringir la clave de API del navegador por dominio (Credenciales de Google Cloud): `<proyecto>.web.app`, `<proyecto>.firebaseapp.com`, `localhost:4200` y el dominio propio. Las lecturas públicas de Firestore no dependen de ella: las protegen las reglas.
+- Limitar el entorno `production` de GitHub a `main`.
