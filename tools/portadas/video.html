@@ -1,0 +1,45 @@
+<!doctype html><meta charset=utf-8><body style="margin:0;background:#000">
+<canvas id=cv width=1280 height=720></canvas>
+<script>
+const W=1280,H=720,ctx=cv.getContext('2d');
+const loadImg=u=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.src=u});
+function rr(x,y,w,h,r){ctx.beginPath();ctx.roundRect(x,y,w,h,r)}
+let TH={b1:'#0b1020',b2:'#16203f',ac:'#8ea2ff'};
+function bg(){const g=ctx.createLinearGradient(0,0,W,H);g.addColorStop(0,TH.b1);g.addColorStop(1,TH.b2);ctx.fillStyle=g;ctx.fillRect(0,0,W,H)}
+function wrap(t,x,y,mw,lh){const ws=t.split(' ');let l='';for(const w of ws){const n=l?l+' '+w:w;if(ctx.measureText(n).width>mw&&l){ctx.fillText(l,x,y);y+=lh;l=w}else l=n}ctx.fillText(l,x,y)}
+function intro(c,a){bg();ctx.globalAlpha=a;ctx.fillStyle=TH.ac;ctx.font='600 22px "Segoe UI"';ctx.fillText(c.eyebrow.toUpperCase(),100,250);
+ctx.fillStyle='#fff';ctx.font='800 76px "Segoe UI"';ctx.fillText(c.title,100,340);
+ctx.fillStyle='#c5cce6';ctx.font='30px "Segoe UI"';wrap(c.subtitle,100,400,1000,42);ctx.globalAlpha=1}
+function shot(img,cap,p,a){bg();ctx.globalAlpha=a;
+const fw=1100,fh=560,fx=(W-fw)/2,fy=36,s=1+0.04*p;
+ctx.save();ctx.shadowColor='rgba(0,0,0,.55)';ctx.shadowBlur=40;ctx.shadowOffsetY=18;rr(fx,fy,fw,fh,14);ctx.fillStyle='#fff';ctx.fill();ctx.restore();
+ctx.save();rr(fx,fy,fw,fh,14);ctx.clip();ctx.fillStyle='#e9ecf3';ctx.fillRect(fx,fy,fw,30);
+[0,1,2].forEach(i=>{ctx.fillStyle='#c3c8d6';ctx.beginPath();ctx.arc(fx+18+i*18,fy+15,5,0,7);ctx.fill()});
+const ay=fy+30,ah=fh-30;ctx.beginPath();ctx.rect(fx,ay,fw,ah);ctx.clip();
+const sc=Math.max(fw/img.width,ah/img.height)*s;const dw=img.width*sc,dh=img.height*sc;
+ctx.drawImage(img,fx+(fw-dw)/2,ay+(p*(ah-dh)>0?0:(ah-dh)*0),dw,dh);ctx.restore();
+ctx.fillStyle='#fff';ctx.font='600 32px "Segoe UI"';ctx.textAlign='center';ctx.fillText(cap,W/2,670);ctx.textAlign='left';ctx.globalAlpha=1}
+async function run(name){
+const all=await (await fetch('cfg.json')).json();const c=all[name];TH=Object.assign(TH,c.theme||{});
+const imgs=await Promise.all(c.frames.map(f=>loadImg(f.img)));
+const stream=cv.captureStream(30);
+const rec=new MediaRecorder(stream,{mimeType:'video/webm;codecs=vp9',videoBitsPerSecond:3000000});
+const chunks=[];rec.ondataavailable=e=>chunks.push(e.data);
+const INTRO=3000,SEG=4500,FADE=500,OUT=2000;
+const total=INTRO+SEG*c.frames.length+OUT;
+const done=new Promise(r=>rec.onstop=r);rec.start(200);
+const t0=performance.now();
+await new Promise(res=>{const iv=setInterval(()=>{const t=performance.now()-t0;
+ if(t>=total){clearInterval(iv);res();return}
+ if(t<INTRO){intro(c,Math.min(1,t/FADE))}
+ else if(t>=INTRO+SEG*c.frames.length){const a=Math.min(1,(t-INTRO-SEG*c.frames.length)/FADE);intro(c,a)}
+ else{const k=t-INTRO,i=Math.floor(k/SEG),l=k-i*SEG;
+  if(l<FADE&&i>0){shot(imgs[i-1],c.frames[i-1].cap,1,1);shot(imgs[i],c.frames[i].cap,l/SEG,l/FADE)}
+  else if(l<FADE&&i===0){intro(c,1);shot(imgs[0],c.frames[0].cap,l/SEG,l/FADE)}
+  else shot(imgs[i],c.frames[i].cap,l/SEG,1)}
+},33)});
+rec.stop();await done;
+const b=new Blob(chunks,{type:'video/webm'});
+return await new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result.split(',')[1]);f.readAsDataURL(b)});
+}
+</script>

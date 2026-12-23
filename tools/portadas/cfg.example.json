@@ -1,0 +1,14 @@
+{
+  "proyecto": {
+    "eyebrow": "Web y CRM · Sector",
+    "title": "Nombre",
+    "subtitle": "Una frase de lo que hace.",
+    "chips": ["Angular", "Firebase"],
+    "cover": "captura-1.png",
+    "theme": { "b1": "#06080a", "b2": "#12181c", "ac": "#22d3ee", "g1": "rgba(34,211,238,.28)", "g2": "rgba(255,255,255,.07)" },
+    "frames": [
+      { "img": "captura-1.png", "cap": "Pantalla principal" },
+      { "img": "captura-2.png", "cap": "Otra pantalla" }
+    ]
+  }
+}

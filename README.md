@@ -4,6 +4,8 @@ El estándar común de los proyectos Angular. No contiene ninguna aplicación; d
 
 - [docs/MIGRATION.md](docs/MIGRATION.md): cómo llevar un proyecto al estándar.
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): carpetas, nombres, idioma y estilos.
+- [docs/CONTENT.md](docs/CONTENT.md): contenido en Firestore, escribir en producción, datos de demostración y texto público.
+- [tools/portadas/](tools/portadas): generador de portadas y vídeos.
 - [templates/](templates): archivos para copiar y adaptar.
 - [CLAUDE.md](CLAUDE.md): reglas de trabajo para Claude.
 

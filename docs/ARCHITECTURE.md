@@ -62,6 +62,18 @@ Renombrar cualquiera de ellos rompe datos o enlaces sin que el compilador avise.
 - Con un header fijo, las secciones con ancla llevan `scroll-margin-top` para que el título no quede tapado.
 - Los avisos (`nex-toast`) se colocan en el tema (`--nex-toast-offset`) y no tapan el header fijo.
 
+## Listas largas
+
+- Una lista de más de una página se pagina con `nex-paginator`: señales `offset` y `limit`, un `computed` `start` (vuelve a 0 si la página ya no existe al borrar) y otro `visible` con el `slice`. Al cambiar de página se sube al inicio de la sección.
+- El paginador solo se pinta si hay más elementos que el primer tamaño de página.
+- Las cuadrículas de tarjetas usan `display: grid` con columnas definidas; en móvil, 2 columnas.
+- Cada lista lleva un test con tres casos: primera página con paginador, segunda página con el resto, y lista corta sin paginador.
+
+## Componentes con acciones de administrador
+
+- Los botones de editar y borrar (`app-editable`) no pueden depender de la altura de la tarjeta: un `height: 100%` en la tarjeta los empuja y la fila siguiente los tapa. La tarjeta tiene altura natural y las acciones van debajo (`inline`) o encima en una esquina que no tape el contenido.
+- Se comprueba siempre con sesión de administrador.
+
 ## Datos asíncronos
 
 - Cada lectura se convierte en señales con `loadResource` (`core/utils`): datos, `loading` y `failed`.
